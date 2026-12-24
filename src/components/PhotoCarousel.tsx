@@ -186,15 +186,14 @@ export function PhotoCarousel({
           >
             {activeIndex + 1} / {total}
           </span>
-          <div className="flex items-center gap-2" role="tablist" aria-label="Selecionar foto">
+          <div className="flex items-center gap-2" role="group" aria-label="Selecionar foto">
             {slides.map((slide, index) => {
               const isActive = index === activeIndex;
               return (
                 <button
                   key={slide.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-current={isActive ? 'true' : undefined}
                   aria-label={`Mostrar foto ${index + 1}: ${slide.title}`}
                   onClick={() => goTo(index)}
                   className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${

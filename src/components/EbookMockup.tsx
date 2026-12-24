@@ -2,7 +2,13 @@ import { useState } from 'react';
 import { Utensils } from 'lucide-react';
 import { PRODUCT_NAME } from '../config/offer';
 
-const MOCKUP_SRC = '/assets/aistudio/Mockup_de_Ebook_de_Lanches_da_Tarde_dea90e2d.png';
+const MOCKUP_SRC = '/assets/optimized/mockup-ebook-v1-760.webp';
+const MOCKUP_SRC_SET = [
+  '/assets/optimized/mockup-ebook-v1-480.webp 480w',
+  '/assets/optimized/mockup-ebook-v1-760.webp 760w',
+  '/assets/optimized/mockup-ebook-v1-960.webp 960w',
+].join(', ');
+const MOCKUP_SIZES = '(max-width: 639px) 380px, (max-width: 1023px) 440px, 480px';
 
 export function EbookMockup() {
   const [imageError, setImageError] = useState(false);
@@ -12,6 +18,8 @@ export function EbookMockup() {
       {!imageError ? (
         <img
           src={MOCKUP_SRC}
+          srcSet={MOCKUP_SRC_SET}
+          sizes={MOCKUP_SIZES}
           alt={`Mockup do material digital ${PRODUCT_NAME} exibindo livro, celular e páginas de receitas de salgados, bolos e tortas`}
           width={1297}
           height={1212}
