@@ -1,0 +1,33 @@
+import { useState } from 'react';
+import { Utensils } from 'lucide-react';
+import { PRODUCT_NAME } from '../config/offer';
+
+const MOCKUP_SRC = '/assets/aistudio/Mockup_de_Ebook_de_Lanches_da_Tarde_dea90e2d.png';
+
+export function EbookMockup() {
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <figure className="mx-auto w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[480px] select-none">
+      {!imageError ? (
+        <img
+          src={MOCKUP_SRC}
+          alt={`Mockup do material digital ${PRODUCT_NAME} exibindo livro, celular e páginas de receitas de salgados, bolos e tortas`}
+          width={1297}
+          height={1212}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setImageError(true)}
+          className="h-auto w-full object-contain drop-shadow-[0_18px_32px_rgba(35,24,18,0.16)]"
+        />
+      ) : (
+        <div className="flex aspect-[1297/1212] w-full flex-col items-center justify-center rounded-2xl bg-[#3B2619] p-8 text-center text-[#FAF6F0]">
+          <Utensils className="mb-3 h-10 w-10 text-[#F59E0B]" aria-hidden="true" />
+          <p className="text-base font-bold leading-snug">{PRODUCT_NAME}</p>
+        </div>
+      )}
+    </figure>
+  );
+}
