@@ -120,7 +120,7 @@ export default function App() {
               <div className="mt-7 flex flex-col items-center sm:items-start gap-3">
                 <CheckoutButton
                   label="QUERO ACESSAR"
-                  href="#oferta"
+                  href="https://pay.cakto.com.br/3947hbs_1538599?"
                 />
                 <p className="text-xs sm:text-[13px] font-medium text-[#5A463A]">
                   Pagamento único • Acesso digital • Sem mensalidade

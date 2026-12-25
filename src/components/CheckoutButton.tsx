@@ -38,6 +38,21 @@ export function CheckoutButton({
   ].join(' ');
 
   if (href) {
+    if (isValidExternalUrl(href)) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={trackInitiateCheckout}
+          className={baseClasses}
+        >
+          <span>{label}</span>
+          <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+        </a>
+      );
+    }
+
     return (
       <a href={href} className={baseClasses}>
         <span>{label}</span>
