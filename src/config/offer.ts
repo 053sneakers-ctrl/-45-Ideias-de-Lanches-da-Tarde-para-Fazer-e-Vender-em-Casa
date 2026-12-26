@@ -3,7 +3,7 @@
  * Defina aqui o endereço real do seu checkout externo antes de publicar.
  * Exemplo: export const CHECKOUT_URL = 'https://pay.seucheckout.com/lanches';
  */
-export const CHECKOUT_URL = 'https://pay.cakto.com.br/3947hbs_1538599?sck=pagina-de-vendas';
+export const CHECKOUT_URL = 'https://pay.wiapy.com/6q6xlxYxyLA';
 
 /**
  * Links legais configuráveis do rodapé.
